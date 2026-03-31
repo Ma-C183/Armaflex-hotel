@@ -1,0 +1,482 @@
+<<!DOCTYPE html>
+
+<html lang="en"><head>
+<form action="https://formspree.io/f/YOUR-ID" method="POST"></form>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Rooftop Oasis | ARMAFLEX</title>
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    html {
+    scroll-behavior: smooth;
+}
+        :root {
+            --arma-emerald: #0B3022;
+            --arma-gold: #775a19;
+            --arma-gold-light: #e9c176;
+            --arma-surface: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--arma-surface);
+            color: #191c1d;
+        }
+
+        h1, h2, h3, h4, .font-headline {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(11, 48, 34, 0.05);
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: var(--arma-emerald) !important;
+        }
+
+        .nav-link {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgba(11, 48, 34, 0.7) !important;
+        }
+
+        .nav-link.active {
+            color: var(--arma-gold) !important;
+            font-weight: 700;
+        }
+
+        .btn-gold {
+            background-color: var(--arma-gold);
+            color: white;
+            border-radius: 0;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 0.5rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: #5d4201;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .hero-section {
+            height: 85vh;
+            min-height: 600px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background-color: var(--arma-emerald);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 800;
+            line-height: 0.9;
+            letter-spacing: -2px;
+        }
+
+        .text-gold-light {
+            color: var(--arma-gold-light) !important;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: rgba(233, 193, 118, 0.2);
+            color: var(--arma-gold);
+            margin-bottom: 1rem;
+        }
+
+        .amenity-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+            margin-bottom: 24px;
+        }
+
+        .amenity-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .amenity-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .amenity-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(transparent, rgba(11, 48, 34, 0.9));
+            color: white;
+        }
+
+        footer {
+            background-color: var(--arma-emerald);
+            color: rgba(255, 255, 255, 0.6);
+            padding-top: 80px;
+            padding-bottom: 40px;
+        }
+
+        .footer-title {
+            color: var(--arma-gold-light);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--arma-gold-light);
+        }
+
+        .newsletter-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 0;
+            padding-left: 0;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .newsletter-input:focus {
+            background: transparent;
+            box-shadow: none;
+            border-color: var(--arma-gold-light);
+            color: white;
+        }
+
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: 90%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 100px;
+            padding: 12px 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm py-3">
+<div class="container">
+<a class="navbar-brand fs-3" href="#">ARMAFLEX</a>
+<button class="navbar-toggler border-0" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav mx-auto">
+    <li class="nav-item px-3"><a class="nav-link" href="#home">Home</a></li>
+    <li class="nav-item px-3"><a class="nav-link" href="#about">About</a></li>
+    <li class="nav-item px-3"><a class="nav-link" href="#services">Services</a></li>
+</ul>
+<a href="#booking" class="btn btn-gold d-none d-lg-block">BOOK NOW</a>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+<img alt="Rooftop Infinity Pool" class="hero-bg" src="Rooftop pool.png"/>
+<div class="container hero-content">
+<div class="row">
+<div class="col-lg-7">
+<span class="text-gold-light fw-bold text-uppercase tracking-widest mb-3 d-block" style="letter-spacing: 4px; font-size: 0.8rem;">Elevated Serenity</span>
+<h1 class="hero-title mb-4">Sky Pool <br/><span class="text-gold-light">Sanctuary</span></h1>
+<p class="lead text-white-50 mb-5 fs-5 pe-lg-5">Ascend to the highest point of Lira. Experience a curated oasis where the water meets the horizon and the city bustle fades into a whisper.</p>
+<div class="d-flex flex-wrap gap-3">
+<button class="btn btn-outline-light btn-lg rounded-0 px-4 py-3">VIEW DRINKS MENU</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="about" class="section-padding bg-light">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-4" style="color: var(--arma-emerald);">About US</h2>
+        <p class="lead text-muted mx-auto" style="max-width: 700px;">
+            <p class="lead text-muted mx-auto" style="max-width: 900px;">
+    <p class="lead text-muted mx-auto" style="max-width: 900px;">
+    At ARMAFLEX Hotel, we redefine the 3-star experience through thoughtful design,
+exceptional service, and attention to detail. Located in Lira, our hotel offers
+    a unique blend of contemporary comfort and elevated luxury.
+
+    Guests enjoy a curated lifestyle experience — from panoramic rooftop views and
+    fine dining to wellness and relaxation spaces designed to inspire. Every moment
+    at ARMAFLEX is crafted to provide comfort, style, and lasting memories.
+</p>
+    </div>
+</section>
+<section id="services" class="section-padding bg-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-5" style="color: var(--arma-emerald);">Our Services</h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4 shadow-sm rounded-4">
+                    <span class="material-symbols-outlined mb-3" style="font-size:40px; color:var(--arma-gold);">hotel</span>
+                    <h5 class="fw-bold">Luxury Accommodation</h5>
+                    <img src="spacious rooms.jpg" class="img-thumbnail" alt="spacious rooms">
+                    <p class="text-muted small">Comfortable and stylish rooms tailored for your stay.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+    <div class="p-4 shadow-sm rounded-4 text-center">
+
+        <span class="material-symbols-outlined mb-3" 
+        style="font-size:40px; color:var(--arma-gold);">
+        restaurant
+        </span>
+
+        <h5 class="fw-bold">Fine Dining</h5>
+
+        <!-- Image -->
+        <img 
+     alt="Light Fare" style="width: 300px; height: 200px;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkjNgcIf_3s4kGx5l3NFML9hbO5nq0--sdJpM9ujSDG6-DAhDchYySm-9dRm2y6LjAdV7WjHJ5EA7iQKUvI97lY6fe0LJUdvNaTYbPOsYDOE3SAIzGoT2T2jK0RKbYHwugX_VSKppo8AMr-JUcLL8itoglbjuJcUtXz-ub3PvdQqGsU4ZT8VLsiwtuee1lTaOeaULe_qu8F0s87cl3spUY1pjgq-jYXfRZ-7MZ7PFkPf85BPZ26vDZkBJvO6_WkwggnpraBkp8PfiX"/>
+        
+
+        <p class="text-muted small">
+            Enjoy local and international cuisines.
+        </p>
+
+    </div>
+</div>
+
+            <div class="col-md-4">
+                <div class="p-4 shadow-sm rounded-4">
+                    <span class="material-symbols-outlined mb-3" style="font-size:40px; color:var(--arma-gold);">spa</span>
+                    <h5 class="fw-bold">Wellness & Spa</h5>
+<img alt="Wellness" style="width: 300px; height: 200px;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYzZ8jEt4e0gXRCGb05uqm3UDAXTufeS_mKhy52-UrE3vKn1fTwnDzBPO6eG-_80KOHqMW0Fl-7qAlEKVp_jtCpSeMZMo7SRwSFawiHL5nVSMHLZXIbk241bNS4X2yY5YE-PKXQCYPkO_HDANs-g0YwsY8y07XwgAAHOZNFkhPbjU57KkzazegaNV4XRr2Ep3BJp3vGzxUA-pg4AwARjRXhG2NIuz096bM0bZfF687L2gKF6UzrstUvJMCzlhMbWsblkbP45LHEYsi"/>
+                    <p class="text-muted small">Relax with our wellness and massage services.</p>
+                </div>
+            </div>
+</section>
+<!-- Food & Drink Section -->
+<section class="section-padding bg-white">
+<div class="container">
+<div class="row align-items-center g-5">
+<div class="col-lg-7">
+<div class="position-relative">
+<img alt="Rooftop Bar" class="img-fluid rounded-4 shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKdeO7Sk4snA8jdch1x52ikI3fnmOy37-aV4QxpVrH3d2krggHNdfJhl_e8lFANeOn1-tgLarga5mzYVnu-6gvpf9GcdhjecsATWG_PZX3PAGQXLpohIkzdurAwSB7Culwfeqk62UKTcnWIIB-qFXfUkEixOLMf80uFVPhi-VmidAK3qwfbO8cHFOMcYrFT7Wy1Mx2VhujVSrf_QDTfdmBgCak9mDXbrqC9CqngORQshgZYMWteLadrHFgBO0ENrcynXpKgQmOGBqu"/>
+<div class="d-none d-xl-block position-absolute" style="bottom: -40px; right: -40px; width: 280px;">
+<img alt="Cocktail" class="img-fluid rounded-4 shadow-lg border border-4 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpgW5K3-xd2mydOeTPu4LV7UCShOs7kG3rysMibriMTQ0AZaP6Z_jgAqBDEdOcX-VOxlsxK4cwip8bNInhzDPbNx_oOsi4-JIVBhB9D3yG3O1lQG3J-pmOJMTR_ACULOleMktg3j2XGK33OS-bb8wwxgq0hri64r53kF1iUP8lP0MwddUyHJa1myuBDAiroIPMTcu3ZLezt2qtTaqzBgdsDfVpQZ32Y6L-YPhV-8TD378ZqYR3o-6IFBWrlD9k5dp42q_V80UPpxuP"/>
+</div>
+</div>
+</div>
+<div class="col-lg-5 ps-lg-5">
+<h2 class="display-5 fw-bold mb-4" style="color: var(--arma-emerald);">The Art of the <br/><span class="fst-italic fw-light" style="color: var(--arma-gold);">Slow Afternoon</span></h2>
+<p class="text-muted mb-5 fs-5">Our rooftop bar serves artisanal spirits and locally-inspired botanicals. From sun-drenched afternoons to moonlit gatherings, every moment is curated for the discerning guest.</p>
+<div class="d-flex mb-4">
+<div class="icon-box me-3 flex-shrink-0">
+<span class="material-symbols-outlined">pool</span>
+</div>
+<div>
+<h5 class="fw-bold mb-1">Infinity Edge</h5>
+<p class="text-muted small mb-0">25-meter temperature-controlled pool with seamless glass boundaries.</p>
+</div>
+</div>
+<div class="d-flex mb-4">
+<div class="icon-box me-3 flex-shrink-0">
+<span class="material-symbols-outlined">local_bar</span>
+</div>
+<div>
+<h5 class="fw-bold mb-1">Vesper Lounge</h5>
+<p class="text-muted small mb-0">Signature cocktail service available directly to your lounger.</p>
+</div>
+</div>
+<div class="d-flex mb-4">
+<div class="icon-box me-3 flex-shrink-0">
+<span class="material-symbols-outlined">nightlight</span>
+</div>
+<div>
+<h5 class="fw-bold mb-1">Panoramic Views</h5>
+<p class="text-muted small mb-0">Uninterrupted 360-degree vistas of the Lira skyline and beyond.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Floating CTA -->
+<div class="floating-cta d-flex align-items-center justify-content-between">
+<div class="d-flex gap-2 w-100 w-sm-auto justify-content-center">
+<button class="btn btn-outline-dark rounded-pill px-4 small fw-bold" style="font-size: 0.75rem;">CHECK DATES</button>
+<button class="btn btn-outline-dark rounded-pill px-4 small fw-bold" style="font-size: 0.75rem;">BOOK NOW</button>
+</div>
+</div>
+
+    <!-- Booking Section -->
+<section id="booking" class="section-padding bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold" style="color: var(--arma-emerald);">Book Your Stay</h2>
+      <p class="text-muted fs-5">Reserve your cabana, room, or rooftop experience easily online.</p>
+    </div>
+
+    <!-- FORM START -->
+    <form action="https://formspree.io/f/mykbjwvz" method="POST" class="row g-4">
+
+      <!-- Full Name -->
+      <div class="col-md-6">
+        <input type="text" name="fullname" class="form-control" placeholder="Full Name" required>
+      </div>
+
+      <!-- Email -->
+      <div class="col-md-6">
+        <input type="email" name="email" class="form-control" placeholder="Email" required>
+      </div>
+
+      <!-- Check-in Date -->
+      <div class="col-md-6">
+        <input type="date" name="checkin" class="form-control" required>
+      </div>
+
+      <!-- Check-out Date -->
+      <div class="col-md-6">
+        <input type="date" name="checkout" class="form-control" required>
+      </div>
+
+      <!-- Guests -->
+      <div class="col-md-6">
+        <select name="guests" class="form-control">
+          <option value="">Select Guests</option>
+          <option>1 Guest</option>
+          <option>2 Guests</option>
+          <option>3 Guests</option>
+          <option>4 Guests</option>
+        </select>
+      </div>
+
+      <!-- Room Type -->
+      <div class="col-md-6">
+        <select name="roomtype" class="form-control">
+          <option value="">Select Room Type</option>
+          <option>Standard Room</option>
+          <option>Deluxe Room</option>
+          <option>Cabana</option>
+        </select>
+      </div>
+
+      <!-- Special Requests -->
+      <div class="col-12">
+        <textarea name="requests" class="form-control" rows="4" placeholder="Special Requests"></textarea>
+      </div>
+
+      <!-- Hidden Subject -->
+      <input type="hidden" name="_subject" value="New Booking from ARMAFLEX Website">
+
+      <!-- BOOK NOW Button -->
+      <div class="col-12 text-center">
+        <button type="submit" class="btn btn-gold px-5 py-3">Book Now</button>
+      </div>
+
+    </form>
+    <!-- FORM END -->
+
+  </div>
+</section>
+<!-- Footer -->
+<footer>
+<div class="container">
+<div class="row g-5">
+<div class="col-lg-4">
+<div class="navbar-brand text-gold-light fs-4 mb-4 d-block">ARMAFLEX</div>
+<p class="pe-lg-5">Redefining the 3-star standard through curated luxury and architectural precision in the heart of Lira.</p>
+</div>
+
+<div class="col-6 col-lg-4">
+<h4 class="footer-title">Our Location</h4>
+<p class="small lh-lg">
+                        Jinja Camp, Lira<br/>
+                        Telephone: +256-789596682<br/>
+                        Email: lynntrea@gmail.com<br/>
+                        Uganda.
+                    </p>
+</div>
+<div class="col-lg-4">
+<h4 class="footer-title">Newsletter</h4>
+<div class="input-group">
+<input class="form-control newsletter-input" placeholder="Your email address" type="email"/>
+<button class="btn btn-link text-gold-light p-0 ms-2" type="button">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<hr class="my-5 border-white border-opacity-10"/>
+<div class="row align-items-center">
+<div class="col-md-6 text-center text-md-start">
+<p class="small mb-0">© 2024 Armaflex Lira. All rights reserved.</p>
+</div>
+<div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+<a class="footer-link small mx-2" href="#">Privacy Policy</a>
+<a class="footer-link small mx-2" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Bootstrap Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>
